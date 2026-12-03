@@ -1,17 +1,24 @@
 "use client"
 
-import {useState} from "react";
+import {ChangeEvent, FormEvent, useState} from "react";
+interface HeroProps {
+    onQuickAdd?: (title:string) => void;
+}
 
-export default function Hero({onQuickAdd}){
+export default function Hero({onQuickAdd}:HeroProps) {
     const [taskInput,setTaskInput] = useState("");
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e:FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if(!taskInput.trim()) return;
-        onQuickAdd?.(taskInput.trim());
+        const trimmed = taskInput.trim();
+        if(!trimmed) return;
+        onQuickAdd?.(trimmed);
         setTaskInput("");
     };
 
+    const handleInputChange = (e:ChangeEvent<HTMLInputElement>) => {
+        setTaskInput(e.target.value);
+    }
     return(
         <section className="w-full py-16 px-6 bg-slate-50 border-b border-slate-200">
             <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -34,7 +41,7 @@ export default function Hero({onQuickAdd}){
                     <input
                         type="text"
                         value={taskInput}
-                        onChange={(e)=> setTaskInput(e.target.value)}
+                        onChange={handleInputChange}
                         placeholder="What do you need to get done?"
                         className="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 "
                     />

@@ -1,14 +1,25 @@
 import Link from "next/link";
 import { FiGithub, FiTwitter, FiLinkedin, FiMail } from "react-icons/fi";
+import {Icon} from "next/dist/lib/metadata/types/metadata-types";
+import {IconType} from "react-icons";
 
-const navLinks = [
+interface NavLink{
+  label:string,
+  href:string,
+}
+const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 
-const socialLinks = [
+interface SocalLink{
+  label:string,
+  href:string,
+  icon:IconType,
+}
+const socialLinks: SocalLink[] = [
   { label: "GitHub", href: "https://github.com", icon: FiGithub },
   { label: "Twitter", href: "https://twitter.com", icon: FiTwitter },
   { label: "LinkedIn", href: "https://linkedin.com", icon: FiLinkedin },
